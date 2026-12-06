@@ -19,8 +19,16 @@ project/
 │   ├── proxy.ts                 request-level redirects (named middleware.ts before Next.js 16)
 │   ├── instrumentation.ts       code that runs once when the server starts
 │   ├── client/                  the whole UI: Server and Client Components, hooks, Server Actions
-│   │   ├── features/            one flat folder per page or page area
-│   │   │   └── notes/           notes-content.tsx (page body), components only it uses, actions.ts
+│   │   ├── features/            one folder per page or page area, split into sections and components
+│   │   │   └── notes/           one feature, its sections put together by notes-page.tsx
+│   │   │       ├── notes-page.tsx
+│   │   │       ├── sections/    one folder per page area: the section file plus components only it uses
+│   │   │       │   ├── notes-header/
+│   │   │       │   └── notes-list/
+│   │   │       │       ├── notes-list.tsx
+│   │   │       │       └── note-filters.tsx
+│   │   │       ├── components/  components two or more of this feature's sections use: note-card.tsx
+│   │   │       └── actions.ts   Server Actions this feature calls
 │   │   ├── components/          components two or more features use
 │   │   │   ├── ui/              primitives: button, input, dialog
 │   │   │   ├── layout/          app shell, navigation, page header, empty state
@@ -52,7 +60,8 @@ Config files (Next.js, TypeScript, linter, migration tool and its generated migr
 - Create a folder when its first file exists. Never scaffold empty folders.
 - `src/app/` holds only Next.js route files. A page's body and its components live in its feature folder, never in `_components` or other private folders under `app/`.
 - `src/client/` is the whole UI, Server Components included, not only `"use client"` files.
-- Code one feature uses stays in that feature's folder. Move a component to `client/components/` or a hook to `client/hooks/` when a second feature needs it, and a server type to `shared/types/` once the UI needs it.
+- A feature's UI has three levels. `<feature>-page.tsx`, at the feature's root, imports only its sections and puts them together; the route's `page.tsx` renders that file. Each section (header, list, sidebar) gets its own folder in `sections/`, named like its file: `sections/notes-list/notes-list.tsx`. A section imports the components it uses itself. The feature's `components/` holds only components that two or more of its sections use.
+- Code stays at the narrowest level that uses it. A component one section uses sits beside that section's file, in the section's folder. Move it to the feature's `components/` when a second section of that feature needs it, and to `client/components/` when a second feature needs it. Move a hook to `client/hooks/` when a second feature needs it, and a server type to `shared/types/` once the UI needs it.
 - Libraries (database, auth, UI kits) go inside these folders, never in new top-level folders such as `src/db/` or `src/lib/`.
 - Tests sit beside the file they test: `note.service.test.ts`.
 - Files and folders are kebab-case. Files in `shared/types/` and in `server/` folders other than `lib/` end in their folder's role, with the entity singular: `note.model.ts`, `require-user.middleware.ts`.
