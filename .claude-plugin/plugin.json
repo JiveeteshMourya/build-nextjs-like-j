@@ -1,5 +1,9 @@
 {
   "name": "build-nextjs-like-j",
-  "description": "Skills for building Next.js App Router apps the J way, one practice per skill. Assumes Next.js, TypeScript and Tailwind CSS as default.",
-  "version": "0.1.0"
+  "description": "Skills that make an AI coding agent build Next.js App Router apps the way J does, one practice per skill. Assumes Next.js, TypeScript and Tailwind CSS.",
+  "author": {
+    "name": "Jiveetesh Mourya",
+    "url": "https://github.com/JiveeteshMourya"
+  },
+  "repository": "https://github.com/JiveeteshMourya/build-nextjs-like-j"
 }
