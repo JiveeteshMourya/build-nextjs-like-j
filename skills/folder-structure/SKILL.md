@@ -59,6 +59,7 @@ Config files (Next.js, TypeScript, linter, migration tool and its generated migr
 
 - Create a folder when its first file exists. Never scaffold empty folders.
 - `src/app/` holds only Next.js route files. A page's body and its components live in its feature folder, never in `_components` or other private folders under `app/`.
+- Multilingual apps have no `src/app/layout.tsx`. Each language has its own route group with its own root layout, and its copy lives in `src/client/i18n/<locale>/`. The i18n skill covers the details.
 - `src/client/` is the whole UI, Server Components included, not only `"use client"` files.
 - A feature's UI has three levels. `<feature>-page.tsx`, at the feature's root, imports only its sections and puts them together; the route's `page.tsx` renders that file. Each section (header, list, sidebar) gets its own folder in `sections/`, named like its file: `sections/notes-list/notes-list.tsx`. A section imports the components it uses itself. The feature's `components/` holds only components that two or more of its sections use.
 - Code stays at the narrowest level that uses it. A component one section uses sits beside that section's file, in the section's folder. Move it to the feature's `components/` when a second section of that feature needs it, and to `client/components/` when a second feature needs it. Move a hook to `client/hooks/` when a second feature needs it, and a server type to `shared/types/` once the UI needs it.
