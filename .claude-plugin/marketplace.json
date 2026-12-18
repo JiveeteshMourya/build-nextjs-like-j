@@ -17,7 +17,9 @@
         "typescript",
         "tailwind",
         "folder-structure",
-        "i18n"
+        "i18n",
+        "page-rendering",
+        "isr"
       ]
     }
   ]
