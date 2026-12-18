@@ -39,7 +39,7 @@ Add `--scope project` to the install command to turn the plugin on for everyone 
 In the project that should use the skills, run:
 
 ```bash
-pnpm dlx skills@latest add JiveeteshMourya/build-nextjs-like-j
+pnx skills@latest add JiveeteshMourya/build-nextjs-like-j
 ```
 
 The CLI asks which skills and agents to install for. It puts the skills in `.agents/skills/`, links them into each agent's folder (`.claude/skills/` for Claude Code) and records the commit it installed in `skills-lock.json`. Useful flags:
@@ -52,10 +52,10 @@ The CLI asks which skills and agents to install for. It puts the skills in `.age
 Commit `skills-lock.json`. If the skill files themselves aren't committed, anyone who clones the project installs them with:
 
 ```bash
-pnpm dlx skills@latest install
+pnx skills@latest install
 ```
 
-This installs the commits recorded in the lockfile. `npx skills@latest` works the same as `pnpm dlx skills@latest`.
+This installs the commits recorded in the lockfile. `pnx` needs pnpm 11 or newer. Without it, `npx skills@latest` works the same.
 
 ## Update
 
@@ -78,7 +78,7 @@ The plugin has no `version` field, so every new commit counts as a new version.
 To update every project skill to its latest commit, run the following and commit the updated `skills-lock.json`:
 
 ```bash
-pnpm dlx skills@latest update -p
+pnx skills@latest update -p
 ```
 
 Use `-g` in place of `-p` for skills installed with `-g`.
